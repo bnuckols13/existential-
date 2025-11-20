@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Life Worth Living: Visual Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 60px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .document-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #a8d5ba 0%, #7db89c 100%);
+            color: white;
+            padding: 50px;
+            border-radius: 30px;
+            font-weight: 600;
+        }
+        
+        .subtitle {
+            text-align: center;
+            font-style: italic;
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        
+        .author {
+            text-align: center;
+            color: #888;
+            margin-bottom: 50px;
+            font-size: 14px;
+        }
+        
+        .main-point {
+            background: linear-gradient(135deg, #a8d5ba 0%, #8bc9a8 100%);
+            color: white;
+            padding: 30px;
+            margin: 40px 0;
+            border-radius: 25px;
+            font-size: 24px;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(168, 213, 186, 0.3);
+        }
+        
+        .sub-section {
+            background: #e8f5e9;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 20px;
+            border-left: 6px solid #7db89c;
+        }
+        
+        .sub-section-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2d5f4d;
+            margin-bottom: 15px;
+        }
+        
+        .definition-box {
+            background: #e3f2fd;
+            border-left: 6px solid #2196f3;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 15px;
+        }
+        
+        .definition-title {
+            font-weight: 600;
+            color: #1565c0;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        
+        .example-box {
+            background: #fff9e6;
+            border-left: 6px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 15px;
+        }
+        
+        .example-title {
+            font-weight: 600;
+            color: #f57c00;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        
+        .warning-box {
+            background: #ffebee;
+            border-left: 6px solid #e57373;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 15px;
+        }
+        
+        .warning-title {
+            font-weight: 600;
+            color: #c62828;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        
+        .bullet {
+            margin-left: 30px;
+            margin-bottom: 10px;
+            position: relative;
+        }
+        
+        .bullet::before {
+            content: "●";
+            color: #7db89c;
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+        
+        .sub-bullet {
+            margin-left: 50px;
+            margin-bottom: 8px;
+            position: relative;
+            color: #555;
+        }
+        
+        .sub-bullet::before {
+            content: "○";
+            color: #a8d5ba;
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+        
+        .diagram-container {
+            background: #fafafa;
+            padding: 30px;
+            margin: 30px 0;
+            border-radius: 20px;
+            border: 2px solid #e0e0e0;
+            text-align: center;
+        }
+        
+        .dialectical-arrow {
+            font-size: 28px;
+            color: #7db89c;
+            margin: 0 15px;
+            display: inline-block;
+        }
+        
+        .concept-box {
+            display: inline-block;
+            background: linear-gradient(135deg, #a8d5ba 0%, #8bc9a8 100%);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 15px;
+            margin: 10px;
+            font-weight: 600;
+            min-width: 200px;
+        }
+        
+        .concept-box-secondary {
+            background: linear-gradient(135deg, #81c784 0%, #66bb6a 100%);
+        }
+        
+        .concept-box-tertiary {
+            background: linear-gradient(135deg, #aed581 0%, #9ccc65 100%);
+        }
+        
+        .flow-diagram {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        
+        .arrow-down {
+            font-size: 40px;
+            color: #7db89c;
+            display: block;
+            text-align: center;
+            margin: 10px 0;
+        }
+        
+        .circular-diagram {
+            width: 500px;
+            height: 500px;
+            position: relative;
+            margin: 40px auto;
+        }
+        
+        .circle-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #7db89c 0%, #5a9e7d 100%);
+            color: white;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: 600;
+            font-size: 18px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(125, 184, 156, 0.4);
+        }
+        
+        .circle-item {
+            position: absolute;
+            background: linear-gradient(135deg, #a8d5ba 0%, #8bc9a8 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 15px;
+            font-weight: 600;
+            text-align: center;
+            width: 140px;
+            box-shadow: 0 4px 12px rgba(168, 213, 186, 0.3);
+        }
+        
+        .highlight {
+            background: linear-gradient(135deg, #fff9e6 0%, #ffe082 100%);
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-weight: 600;
+            color: #f57c00;
+        }
+        
+        .emphasis {
+            font-weight: 600;
+            color: #2d5f4d;
+        }
+        
+        .session-structure {
+            background: #f5f5f5;
+            padding: 30px;
+            margin: 30px 0;
+            border-radius: 20px;
+            border: 3px solid #a8d5ba;
+        }
+        
+        .time-block {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 15px;
+            border-left: 6px solid #7db89c;
+        }
+        
+        .time-header {
+            font-weight: 600;
+            color: #2d5f4d;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .grid-3col {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="document-title">
+            Life Worth Living
+        </div>
+        
+        <div class="subtitle">
+            An Existential Psychology Group for ED Relapse Prevention
+        </div>
+        
+        <div class="author">
+            Visual Documentation Guide | Center for Discovery
+        </div>
+
+        <!-- CORE FRAMEWORK -->
+        <div class="main-point">
+            Core Framework: Six Existential Themes
+        </div>
+
+        <div class="definition-box">
+            <div class="definition-title">💡 Central Question</div>
+            What makes YOUR life worth living? Not anyone else's answer. Not the eating disorder's answer. Yours.
+        </div>
+
+        <div class="diagram-container">
+            <div class="circular-diagram">
+                <div class="circle-center">
+                    What Makes<br>Life Worth<br>Living?
+                </div>
+                <div class="circle-item" style="top: 0%; left: 50%; transform: translate(-50%, -100%);">
+                    Meaning &<br>Purpose
+                </div>
+                <div class="circle-item" style="top: 25%; right: 0%; transform: translate(100%, -50%);">
+                    Freedom &<br>Responsibility
+                </div>
+                <div class="circle-item" style="bottom: 25%; right: 0%; transform: translate(100%, 50%);">
+                    Authenticity<br>vs Bad Faith
+                </div>
+                <div class="circle-item" style="bottom: 0%; left: 50%; transform: translate(-50%, 100%);">
+                    Death<br>Awareness
+                </div>
+                <div class="circle-item" style="bottom: 25%; left: 0%; transform: translate(-100%, 50%);">
+                    Connection &<br>Isolation
+                </div>
+                <div class="circle-item" style="top: 25%; left: 0%; transform: translate(-100%, -50%);">
+                    Suffering &<br>Growth
+                </div>
+            </div>
+        </div>
+
+        <!-- THEME 1 -->
+        <div class="sub-section">
+            <div class="sub-section-title">1. Meaning and Purpose (Beyond Achievement/Appearance)</div>
+            
+            <div class="definition-box">
+                <div class="definition-title">Definition</div>
+                Real meaning comes from what you care about, what you create, how you connect, what you stand for—not from accomplishment, control, or appearance.
+            </div>
+
+            <div class="warning-box">
+                <div class="warning-title">⚠️ The ED's False Promise</div>
+                "If I'm thin enough, disciplined enough, in control enough, THEN my life will matter."
+            </div>
+
+            <div class="example-box">
+                <div class="example-title">✓ Exploration Questions</div>
+                <div class="bullet">What actually makes your life feel meaningful? Not productive, not impressive—meaningful.</div>
+                <div class="bullet">What did you care about before the ED?</div>
+                <div class="bullet">When do you feel genuinely alive versus when do you feel accomplished?</div>
+            </div>
+
+            <div class="diagram-container">
+                <div class="flow-diagram">
+                    <div class="concept-box">ED Promises Meaning Through Control</div>
+                    <div class="dialectical-arrow">⟷</div>
+                    <div class="concept-box concept-box-secondary">Authentic Meaning Through Values</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- THEME 2 -->
+        <div class="sub-section">
+            <div class="sub-section-title">2. Freedom and Responsibility (The Terror and Possibility of Choice)</div>
+            
+            <div class="definition-box">
+                <div class="definition-title">Definition</div>
+                You have more freedom than the ED wants you to believe. Freedom is terrifying because it means you're responsible for what you do next. The ED offers pseudo-freedom ("You're in control!") but is actually a prison.
+            </div>
+
+            <div class="example-box">
+                <div class="example-title">✓ The Paradox</div>
+                <div class="bullet">The ED promises control but removes choice</div>
+                <div class="bullet">Recovery feels chaotic but offers genuine freedom</div>
+                <div class="bullet">You are not a victim of your body, appetite, or circumstances</div>
+            </div>
+
+            <div class="diagram-container">
+                <div class="concept-box">Pseudo-Freedom<br>(ED Control)</div>
+                <div class="arrow-down">↓</div>
+                <div class="concept-box concept-box-tertiary">Anxiety About Choice</div>
+                <div class="arrow-down">↓</div>
+                <div class="concept-box concept-box-secondary">Genuine Freedom<br>(With Responsibility)</div>
+            </div>
+        </div>
+
+        <!-- THEME 3 -->
+        <div class="sub-section">
+            <div class="sub-section-title">3. Authentic vs. Inauthentic Living (The ED as Bad Faith)</div>
+            
+            <div class="definition-box">
+                <div class="definition-title">Definition</div>
+                Bad faith = pretending you have no choice, living according to someone else's script, hiding from yourself. The ED is often a form of bad faith—it lets you avoid asking "Who am I really? What do I actually want?"
+            </div>
+
+            <div class="warning-box">
+                <div class="warning-title">⚠️ Signs of Bad Faith</div>
+                <div class="bullet">"I have no choice" (when you do)</div>
+                <div class="bullet">Living to meet others' expectations</div>
+                <div class="bullet">Avoiding the question "What do I want?"</div>
+                <div class="bullet">The ED as identity substitute</div>
+            </div>
+
+            <div class="example-box">
+                <div class="example-title">✓ Moving Toward Authenticity</div>
+                <div class="bullet">Owning your choices, even uncomfortable ones</div>
+                <div class="bullet">Asking "What do I actually value?"</div>
+                <div class="bullet">Tolerating the messiness of not knowing</div>
+                <div class="bullet">Building identity beyond the ED</div>
+            </div>
+        </div>
+
+        <!-- THEME 4 -->
+        <div class="sub-section">
+            <div class="sub-section-title">4. Death Awareness and Finite Time (Motivation Without Morbidity)</div>
+            
+            <div class="definition-box">
+                <div class="definition-title">Definition</div>
+                When you really let yourself know that your time is limited, that you will die, it clarifies what matters. The ED steals your finite time and gives you nothing real in return.
+            </div>
+
+            <div class="example-box">
+                <div class="example-title">✓ Death Awareness as Clarifier</div>
+                <div class="bullet">Not morbid—motivating</div>
+                <div class="bullet">"If I had one year left, would I spend it restricting?"</div>
+                <div class="bullet">Urgency to live fully versus urgency to be perfect</div>
+                <div class="bullet">What legacy matters beyond your body?</div>
+            </div>
+
+            <div class="diagram-container">
+                <div class="flow-diagram">
+                    <div class="concept-box">Finite Time</div>
+                    <div class="dialectical-arrow">⟷</div>
+                    <div class="concept-box concept-box-secondary">Clarifies What Truly Matters</div>
+                    <div class="dialectical-arrow">⟷</div>
+                    <div class="concept-box concept-box-tertiary">Motivates Authentic Living</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- THEME 5 -->
+        <div class="sub-section">
+            <div class="sub-section-title">5. Connection and Isolation (The ED as Failed Solution)</div>
+            
+            <div class="definition-box">
+                <div class="definition-title">Definition</div>
+                Every human is fundamentally alone—we can't fully merge with another person. That's existential isolation, and it's painful. The ED often develops as an attempted solution ("If I perfect my body, I'll finally belong") but actually increases isolation.
+            </div>
+
+            <div class="warning-box">
+                <div class="warning-title">⚠️ The ED's False Solutions</div>
+                <div class="bullet">"If I'm thin enough, I'll be accepted"</div>
+                <div class="bullet">"The ED understands me when no one else does"</div>
+                <div class="bullet">Using symptoms to communicate distress</div>
+                <div class="bullet">Perfectionism as protection from rejection</div>
+            </div>
+
+            <div class="example-box">
+                <div class="example-title">✓ Authentic Connection</div>
+                <div class="bullet">Accepting existential aloneness while still choosing connection</div>
+                <div class="bullet">Vulnerability as bridge to others</div>
+                <div class="bullet">Belonging through authenticity, not perfection</div>
+                <div class="bullet">Community despite separateness</div>
+            </div>
+        </div>
+
+        <!-- THEME 6 -->
+        <div class="sub-section">
+            <div class="sub-section-title">6. Suffering and Growth (Without Toxic Positivity)</div>
+            
+            <div class="definition-box">
+                <div class="definition-title">Definition</div>
+                This is NOT about "just be grateful!" or "everything happens for a reason!" That's spiritual bypassing. Instead: Can you find meaning even in suffering? Can you grow without denying pain?
+            </div>
+
+            <div class="warning-box">
+                <div class="warning-title">⚠️ What This Is NOT</div>
+                <div class="bullet">Forced gratitude</div>
+                <div class="bullet">"Look on the bright side!"</div>
+                <div class="bullet">"Everything happens for a reason"</div>
+                <div class="bullet">Denying or minimizing pain</div>
+                <div class="bullet">Spiritual bypassing</div>
+            </div>
+
+            <div class="example-box">
+                <div class="example-title">✓ What This IS</div>
+                <div class="bullet">Engaging suffering honestly while choosing life</div>
+                <div class="bullet">Finding meaning IN suffering, not FROM suffering</div>
+                <div class="bullet">Growth through, not because of, pain</div>
+                <div class="bullet">Holding both suffering and hope</div>
+            </div>
+
+            <div class="diagram-container">
+                <div class="flow-diagram">
+                    <div class="concept-box">Acknowledge Suffering</div>
+                    <div class="dialectical-arrow">⟷</div>
+                    <div class="concept-box concept-box-secondary">Engage It Honestly</div>
+                    <div class="dialectical-arrow">⟷</div>
+                    <div class="concept-box concept-box-tertiary">Still Choose Life</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SESSION 1 STRUCTURE -->
+        <div class="main-point">
+            Session 1: Introducing the Framework
+        </div>
+
+        <div class="session-structure">
+            <div class="time-block">
+                <div class="time-header">Opening (5-7 minutes)</div>
+                <div class="bullet">Centering practice: "Am I alive right now, or just existing?"</div>
+                <div class="bullet">Welcome and group purpose</div>
+                <div class="bullet">Orient to existential focus</div>
+            </div>
+
+            <div class="time-block">
+                <div class="time-header">Psychoeducation (10-12 minutes)</div>
+                <div class="bullet">Introduce all six themes briefly</div>
+                <div class="bullet">Core question: "What makes YOUR life worth living?"</div>
+                <div class="bullet">Distinguish from toxic positivity</div>
+                <div class="bullet">Frame ED as attempted existential solution</div>
+            </div>
+
+            <div class="time-block">
+                <div class="time-header">Experiential Exercise (18-20 minutes)</div>
+                <div class="bullet">Three-column worksheet:</div>
+                <div class="sub-bullet">What ED promises will make life worth living</div>
+                <div class="sub-bullet">What ED actually delivers</div>
+                <div class="sub-bullet">What might actually make life worth living</div>
+                <div class="bullet">7-8 minutes silent writing</div>
+            </div>
+
+            <div class="time-block">
+                <div class="time-header">Group Sharing (18-20 minutes)</div>
+                <div class="bullet">Each person shares from their worksheet</div>
+                <div class="bullet">Facilitate exploration of the gap between promise and reality</div>
+                <div class="bullet">Name existential themes as they emerge</div>
+                <div class="bullet">Validate ambivalence and uncertainty</div>
+            </div>
+
+            <div class="time-block">
+                <div class="time-header">Relapse Prevention (5 minutes)</div>
+                <div class="bullet">Link existential emptiness to relapse risk</div>
+                <div class="bullet">Introduce "existential warning signs"</div>
+                <div class="bullet">Preview building existential toolkit</div>
+            </div>
+
+            <div class="time-block">
+                <div class="time-header">Closing (3-5 minutes)</div>
+                <div class="bullet">Each person shares: "One thing I'm curious about" or "One thing I'm afraid of exploring"</div>
+                <div class="bullet">Between-session practice: Notice 3 moments of feeling genuinely alive</div>
+            </div>
+        </div>
+
+        <!-- THE ED PROMISE/REALITY FRAMEWORK -->
+        <div class="main-point">
+            The ED Promise vs. Reality Framework
+        </div>
+
+        <div class="diagram-container">
+            <div class="grid-3col">
+                <div>
+                    <div class="concept-box" style="width: 100%; min-width: 0;">
+                        ED Promises
+                    </div>
+                    <div class="arrow-down">↓</div>
+                    <div class="example-box" style="margin: 0;">
+                        <div class="bullet">Meaning through control</div>
+                        <div class="bullet">Identity through thinness</div>
+                        <div class="bullet">Connection through perfection</div>
+                        <div class="bullet">Freedom through discipline</div>
+                        <div class="bullet">Escape from suffering</div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="concept-box concept-box-secondary" style="width: 100%; min-width: 0;">
+                        ED Actually Delivers
+                    </div>
+                    <div class="arrow-down">↓</div>
+                    <div class="warning-box" style="margin: 0;">
+                        <div class="bullet">Constriction of meaning</div>
+                        <div class="bullet">Loss of authentic self</div>
+                        <div class="bullet">Increased isolation</div>
+                        <div class="bullet">Imprisonment</div>
+                        <div class="bullet">Prolonged suffering</div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="concept-box concept-box-tertiary" style="width: 100%; min-width: 0;">
+                        Recovery Offers
+                    </div>
+                    <div class="arrow-down">↓</div>
+                    <div class="definition-box" style="margin: 0;">
+                        <div class="bullet">Authentic meaning-making</div>
+                        <div class="bullet">Genuine identity development</div>
+                        <div class="bullet">Real connection</div>
+                        <div class="bullet">Terrifying, real freedom</div>
+                        <div class="bullet">Engagement with suffering</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FACILITATION STANCE -->
+        <div class="main-point">
+            Facilitation Stance
+        </div>
+
+        <div class="sub-section">
+            <div class="sub-section-title">Therapeutic Posture</div>
+            
+            <div class="definition-box">
+                <div class="definition-title">Core Attitude</div>
+                <div class="bullet">Warm but not cheerleader-y</div>
+                <div class="bullet">Intellectually serious without being academic</div>
+                <div class="bullet">Willing to name hard truths</div>
+                <div class="bullet">Curious rather than prescriptive</div>
+                <div class="bullet">Embodied—model being alive in the room</div>
+            </div>
+
+            <div class="example-box">
+                <div class="example-title">✓ Key Moves</div>
+                <div class="bullet">Draw out contradictions between ED logic and lived experience</div>
+                <div class="bullet">Highlight moments of authentic emotion or aliveness</div>
+                <div class="bullet">Use Socratic questions: "Does that match your actual experience?"</div>
+                <div class="bullet">Challenge victim stance while validating difficulty</div>
+                <div class="bullet">Link insights to concrete recovery behaviors</div>
+            </div>
+
+            <div class="warning-box">
+                <div class="warning-title">⚠️ Watch For</div>
+                <div class="bullet">Intellectualization as defense</div>
+                <div class="bullet">Despair masquerading as realism</div>
+                <div class="bullet">"I'm different/broken/beyond help"</div>
+                <div class="bullet">Victim positioning that forecloses agency</div>
+            </div>
+        </div>
+
+        <!-- RELAPSE PREVENTION INTEGRATION -->
+        <div class="main-point">
+            Relapse Prevention Integration
+        </div>
+
+        <div class="sub-section">
+            <div class="sub-section-title">Existential Warning Signs</div>
+            
+            <div class="warning-box">
+                <div class="warning-title">⚠️ High-Risk States</div>
+                <div class="bullet">Life feels meaningless</div>
+                <div class="bullet">Sense of being trapped with no choices</div>
+                <div class="bullet">Disconnection from what matters</div>
+                <div class="bullet">"Nothing is worth this discomfort"</div>
+                <div class="bullet">Identity confusion or emptiness</div>
+                <div class="bullet">Existential boredom or flatness</div>
+            </div>
+
+            <div class="definition-box">
+                <div class="definition-title">Reframe</div>
+                Relapse often happens not just when you're anxious or triggered, but when life starts to feel meaningless. The ED offers a narrow but familiar meaning system.
+            </div>
+
+            <div class="example-box">
+                <div class="example-title">✓ Building Existential Resilience</div>
+                <div class="bullet">Develop multiple sources of meaning beyond the ED</div>
+                <div class="bullet">Practice making choices and owning them</div>
+                <div class="bullet">Build authentic connections</div>
+                <div class="bullet">Engage suffering without being destroyed by it</div>
+                <div class="bullet">Clarify personal values and live toward them</div>
+                <div class="bullet">Accept finite time as motivator</div>
+            </div>
+        </div>
+
+        <!-- BETWEEN-SESSION PRACTICES -->
+        <div class="main-point">
+            Between-Session Experiential Practices
+        </div>
+
+        <div class="sub-section">
+            <div class="sub-section-title">Lived Experiments (Not Worksheets)</div>
+            
+            <div class="example-box">
+                <div class="example-title">✓ Sample Practices</div>
+                <div class="bullet"><span class="emphasis">Week 1:</span> Notice three moments where you felt genuinely alive (not just happy or productive)</div>
+                <div class="bullet"><span class="emphasis">Week 2:</span> Make one choice purely because it matters to you, regardless of ED approval</div>
+                <div class="bullet"><span class="emphasis">Week 3:</span> Notice when you're living in "bad faith" vs. authentically</div>
+                <div class="bullet"><span class="emphasis">Week 4:</span> Ask: "If I had one year left, would I spend it this way?"</div>
+                <div class="bullet"><span class="emphasis">Week 5:</span> Do one thing that risks authentic connection</div>
+                <div class="bullet"><span class="emphasis">Week 6:</span> Find meaning in one difficult moment this week</div>
+            </div>
+
+            <div class="definition-box">
+                <div class="definition-title">Purpose</div>
+                These aren't cognitive exercises—they're existential experiments. Patients are testing reality against ED beliefs and discovering what actually creates meaning.
+            </div>
+        </div>
+
+        <!-- CLOSING PHILOSOPHY -->
+        <div class="main-point">
+            Core Philosophy
+        </div>
+
+        <div class="definition-box">
+            <div class="definition-title">The Heart of It</div>
+            The eating disorder is an attempted solution to existential problems: Who am I? What matters? How do I connect? How do I face suffering and death? The ED's answers (control, perfection, restriction) promise meaning but deliver constriction. This group helps patients find better answers—messier, scarier, realer answers that actually create a life worth living.
+        </div>
+
+        <div class="diagram-container">
+            <div class="flow-diagram" style="flex-direction: column;">
+                <div class="concept-box" style="min-width: 300px;">Existential Questions</div>
+                <div class="arrow-down">↓</div>
+                <div class="concept-box-secondary concept-box" style="min-width: 300px;">ED Offers Pseudo-Solutions</div>
+                <div class="arrow-down">↓</div>
+                <div class="concept-box-tertiary concept-box" style="min-width: 300px;">Recovery: Authentic Engagement</div>
+                <div class="arrow-down">↓</div>
+                <div class="concept-box concept-box-secondary" style="min-width: 300px; background: linear-gradient(135deg, #ffd54f 0%, #ffb300 100%);">A Life Worth Living</div>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>
